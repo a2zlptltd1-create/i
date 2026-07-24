@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceEdge — E-Commerce Pricing Strategy Blog</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">Price<span>Edge</span></a>
+      <ul class="nav-links">
+        <li><a href="#strategies">Strategies</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#mistakes">Mistakes</a></li>
+        <li><a href="#newsletter" class="nav-cta">Free Pricing Guide</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#strategies">Strategies</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#mistakes">Mistakes</a>
+      <a href="#newsletter">Free Pricing Guide</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">💡 Proven Pricing Frameworks</div>
+      <h1>Price Smarter.<br /><em>Profit More.</em></h1>
+      <p class="hero-sub">Most e-commerce stores leave 30–40% of potential profit on the table with wrong pricing. Learn the strategies that top stores use to maximize revenue without losing customers.</p>
+      <div class="hero-actions">
+        <a href="#strategies" class="btn-primary">Explore Strategies</a>
+        <a href="#calculator" class="btn-outline">Try Price Calculator →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs-item">
+          <span class="hs-num">+34%</span>
+          <span class="hs-lbl">Avg. Revenue Increase</span>
+        </div>
+        <div class="hs-div"></div>
+        <div class="hs-item">
+          <span class="hs-num">12</span>
+          <span class="hs-lbl">Strategies Covered</span>
+        </div>
+        <div class="hs-div"></div>
+        <div class="hs-item">
+          <span class="hs-num">50K+</span>
+          <span class="hs-lbl">Store Owners Reading</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="price-card pc-main">
+        <div class="pc-label">Psychological Price Point</div>
+        <div class="pc-before">$100.00</div>
+        <div class="pc-arrow">↓</div>
+        <div class="pc-after">$99.99</div>
+        <div class="pc-result">+22% Conversion Rate</div>
+      </div>
+      <div class="price-card pc-side pc-s1">
+        <div class="pc-label">Bundle Pricing</div>
+        <div class="pc-after" style="font-size:1.4rem">3 for $49</div>
+        <div class="pc-result">+41% AOV</div>
+      </div>
+      <div class="price-card pc-side pc-s2">
+        <div class="pc-label">Anchor Pricing</div>
+        <div class="pc-before" style="font-size:1rem;margin-bottom:4px">Was $120</div>
+        <div class="pc-after" style="font-size:1.4rem">Now $79</div>
+        <div class="pc-result">+38% Sales Lift</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-bar">
+    <span class="ab-icon">⚡</span>
+    <span>Most e-commerce stores are underpricing by 15–25%. Is yours one of them?</span>
+    <a href="#calculator" class="ab-link">Find out now →</a>
+  </div>
+
+  <!-- STRATEGIES FILTER -->
+  <section class="filter-sec" id="strategies">
+    <div class="container">
+      <div class="eyebrow">Pricing Strategies</div>
+      <h2>Choose the Right Pricing Model</h2>
+      <div class="pill-row" id="pillRow">
+        <button class="pill active" data-cat="all">All Strategies</button>
+        <button class="pill" data-cat="psychological">Psychological</button>
+        <button class="pill" data-cat="competitive">Competitive</button>
+        <button class="pill" data-cat="value">Value-Based</button>
+        <button class="pill" data-cat="bundle">Bundle & Upsell</button>
+        <button class="pill" data-cat="dynamic">Dynamic</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGIES GRID -->
+  <section class="strategies-sec">
+    <div class="container">
+      <div class="grid-top">
+        <span id="stratCount" class="strat-count"></span>
+        <div class="sort-box">
+          <label for="sortEl">Sort by:</label>
+          <select id="sortEl">
+            <option value="impact">Highest Impact</option>
+            <option value="difficulty">Easiest to Implement</option>
+            <option value="revenue">Revenue Boost</option>
+          </select>
+        </div>
+      </div>
+      <div class="strategies-grid" id="strategiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRICE CALCULATOR -->
+  <section class="calc-sec" id="calculator">
+    <div class="container">
+      <div class="eyebrow">Free Tool</div>
+      <h2>Profit Margin Calculator</h2>
+      <div class="calc-wrap">
+        <div class="calc-inputs">
+          <div class="calc-group">
+            <label>Product Cost (per unit)</label>
+            <div class="inp-wrap"><span class="inp-icon">$</span><input type="number" id="cCost" placeholder="0.00" min="0" /></div>
+          </div>
+          <div class="calc-group">
+            <label>Shipping Cost (per unit)</label>
+            <div class="inp-wrap"><span class="inp-icon">$</span><input type="number" id="cShip" placeholder="0.00" min="0" /></div>
+          </div>
+          <div class="calc-group">
+            <label>Platform / Transaction Fees (%)</label>
+            <div class="inp-wrap"><input type="number" id="cFees" placeholder="0" min="0" max="100" /><span class="inp-icon-right">%</span></div>
+          </div>
+          <div class="calc-group">
+            <label>Ad Spend per Sale</label>
+            <div class="inp-wrap"><span class="inp-icon">$</span><input type="number" id="cAds" placeholder="0.00" min="0" /></div>
+          </div>
+          <div class="calc-group">
+            <label>Your Selling Price</label>
+            <div class="inp-wrap"><span class="inp-icon">$</span><input type="number" id="cPrice" placeholder="0.00" min="0" /></div>
+          </div>
+          <div class="calc-group">
+            <label>Desired Profit Margin (%)</label>
+            <div class="inp-wrap"><input type="number" id="cTarget" placeholder="30" min="0" max="100" /><span class="inp-icon-right">%</span></div>
+          </div>
+          <button class="btn-primary calc-btn" id="calcBtn">Calculate My Pricing →</button>
+        </div>
+        <div class="calc-results" id="calcResults">
+          <div class="cr-placeholder">
+            <div class="cr-icon">🧮</div>
+            <p>Fill in your numbers and click Calculate to see your profit analysis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMON MISTAKES -->
+  <section class="mistakes-sec" id="mistakes">
+    <div class="container">
+      <div class="eyebrow">Avoid These</div>
+      <h2>7 Pricing Mistakes Killing Your Profits</h2>
+      <div class="mistakes-grid">
+        <div class="mistake-card">
+          <div class="mk-num">01</div>
+          <div class="mk-icon">❌</div>
+          <h3>Cost-Plus Only Pricing</h3>
+          <p>Adding a fixed % to cost ignores what customers are willing to pay. You could be undercharging by 40% for premium products buyers would happily pay more for.</p>
+          <div class="mk-fix">✅ Fix: Research competitor prices and perceived value before setting your price.</div>
+        </div>
+        <div class="mistake-card">
+          <div class="mk-num">02</div>
+          <div class="mk-icon">❌</div>
+          <h3>Ignoring Psychological Pricing</h3>
+          <p>$100 and $99.99 feel dramatically different to buyers. Charm pricing ($X.99) consistently outperforms round numbers by 20–30% in conversion tests.</p>
+          <div class="mk-fix">✅ Fix: Use .99 or .97 endings for most products under $200.</div>
+        </div>
+        <div class="mistake-card">
+          <div class="mk-num">03</div>
+          <div class="mk-icon">❌</div>
+          <h3>Racing to the Bottom</h3>
+          <p>Competing purely on lowest price destroys margins and attracts the worst customers. You can never win a price war against a bigger competitor — and you'll lose your brand.</p>
+          <div class="mk-fix">✅ Fix: Compete on value, quality, and experience — not price.</div>
+        </div>
+        <div class="mistake-card">
+          <div class="mk-num">04</div>
+          <div class="mk-icon">❌</div>
+          <h3>Never Testing Prices</h3>
+          <p>Most stores set a price once and never revisit it. A/B testing your price can reveal you're leaving significant profit on the table every single month.</p>
+          <div class="mk-fix">✅ Fix: Run a price A/B test for 2 weeks every quarter.</div>
+        </div>
+        <div class="mistake-card">
+          <div class="mk-num">05</div>
+          <div class="mk-icon">❌</div>
+          <h3>No Anchor Price</h3>
+          <p>Without a "was" price or higher-tier option, customers have no reference point. They can't feel like they're getting a deal — even if your price is fair.</p>
+          <div class="mk-fix">✅ Fix: Always show a crossed-out original price or premium option.</div>
+        </div>
+        <div class="mistake-card">
+          <div class="mk-num">06</div>
+          <div class="mk-icon">❌</div>
+          <h3>Flat Discounts Every Week</h3>
+          <p>Training customers to wait for sales collapses your full-price revenue. Regular discounters see 60% of their revenue come during sale periods — a dangerous dependency.</p>
+          <div class="mk-fix">✅ Fix: Run max 4 major sales per year. Keep discounts event-based.</div>
+        </div>
+        <div class="mistake-card">
+          <div class="mk-num">07</div>
+          <div class="mk-icon">❌</div>
+          <h3>Ignoring Shipping in Price</h3>
+          <p>Surprise shipping costs at checkout cause 48% of cart abandonment. If you charge for shipping, bake it into product price and offer "free shipping" — it converts far better.</p>
+          <div class="mk-fix">✅ Fix: Price products to include shipping. "Free shipping" beats "cheap shipping".</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="container nl-wrap">
+      <div class="nl-left">
+        <h2>Get the Free<br /><em>Pricing Strategy Guide</em></h2>
+        <p>The complete playbook for pricing your e-commerce products for maximum profit — used by 50,000+ store owners.</p>
+        <ul class="nl-list">
+          <li>📊 Complete pricing strategy templates</li>
+          <li>🧮 Profit margin spreadsheet (Excel)</li>
+          <li>🧪 A/B testing guide for prices</li>
+          <li>💰 Psychological pricing cheat sheet</li>
+          <li>📋 Competitor analysis worksheet</li>
+        </ul>
+      </div>
+      <div class="nl-right">
+        <div class="nl-card">
+          <h3>Send Me the Free Guide</h3>
+          <p class="nl-sub">Join 50,000+ store owners. Free forever.</p>
+          <input type="text" id="nlName" placeholder="Your first name" />
+          <input type="email" id="nlEmail" placeholder="Your email address" />
+          <button class="btn-primary full" id="nlBtn">Get Free Pricing Guide →</button>
+          <p class="nl-fine">No spam. Unsubscribe anytime.</p>
+          <div class="nl-success" id="nlSuccess">🎉 Guide is on its way — check your inbox!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container foot-inner">
+      <a href="#" class="logo">Price<span>Edge</span></a>
+      <p>© 2025 PriceEdge. Helping e-commerce stores price for profit.</p>
+      <div class="foot-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
